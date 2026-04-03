@@ -24,7 +24,7 @@ export default function LanguageSelector() {
   return (
     <Menu as="div" className="relative inline-block text-left ">
       <div>
-        <Menu.Button className="w-10 h-10 rounded-full border border-green-500 shadow-sm px-4 py-2 bg-white text-sm font-medium text-green-500 hover:bg-emerald-400 hover:text-sky-800 flex justify-center items-center">
+        <Menu.Button className="w-10 h-10 rounded-full border border-amber-300/40 shadow-lg shadow-slate-950/30 px-4 py-2 bg-slate-900 text-sm font-medium text-amber-200 hover:bg-amber-300 hover:text-slate-950 flex justify-center items-center transition-colors">
           <span>{activeLanguage}</span>
         </Menu.Button>
       </div>
@@ -38,7 +38,7 @@ export default function LanguageSelector() {
         leaveFrom="transform opacity-100 scale-100"
         leaveTo="transform opacity-0 scale-95"
       >
-        <Menu.Items className="origin-top-right absolute right-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 focus:outline-none">
+        <Menu.Items className="origin-top-right absolute right-0 mt-2 w-56 rounded-2xl shadow-2xl bg-slate-900 ring-1 ring-amber-200/10 focus:outline-none overflow-hidden">
           <div className="py-1">
             {Object.keys(lngs).map((lng) => (
               <Menu.Item onClick={() => changeLanguage(lng)}>
@@ -46,8 +46,8 @@ export default function LanguageSelector() {
                   <a
                     href="#"
                     className={classNames(
-                      active ? "bg-gray-100 text-gray-900" : "text-gray-700",
-                      "block px-4 py-2 text-sm"
+                      active ? "bg-amber-300/10 text-amber-100" : "text-slate-200",
+                      "block px-4 py-3 text-sm"
                     )}
                   >
                     {lngs[lng].nativeName}

@@ -2,7 +2,10 @@ import styled from "styled-components";
 
 export const InfoContainer = styled.div`
   color: #fff;
-  background: ${({ lightBg }) => (lightBg ? "#f9f9f9" : "#010606")};
+  background: ${({ lightBg }) =>
+    lightBg
+      ? "linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%)"
+      : "linear-gradient(180deg, #0b1320 0%, #111827 100%)"};
 
   @media screen and (max-width: 768px) {
     padding: 100px 0;
@@ -53,7 +56,7 @@ export const TextWrapper = styled.div`
 `;
 
 export const TopLine = styled.p`
-  color: #01bf71;
+  color: #d9a441;
   font-size: 16px;
   line-height: 16px;
   font-weight: 700;
@@ -63,12 +66,11 @@ export const TopLine = styled.p`
 `;
 
 export const Heading = styled.h1`
-  color: #000;
   margin-bottom: 24px;
   font-size: 48px;
   line-height: 1.1.%;
   font-weight: 600;
-  color: ${({ lightText }) => (lightText ? "#f7f8fa" : "#010606")};
+  color: ${({ lightText }) => (lightText ? "#f8fafc" : "#0f172a")};
 
   @media screen and (max-width: 480px) {
     font-size: 32px;
@@ -80,7 +82,7 @@ export const Subtitle = styled.p`
   margin-bottom: 35px;
   font-size: 18px;
   line-height: 24px;
-  color: ${({ darkText }) => (darkText ? "#010606" : "#f7f8fa")};
+  color: ${({ darkText }) => (darkText ? "#0f172a" : "#e2e8f0")};
 `;
 
 export const BtnWrap = styled.div`

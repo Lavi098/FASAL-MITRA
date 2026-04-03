@@ -2,10 +2,10 @@ import React from "react";
 
 const Footer = () => {
   return (
-    <footer>
-      <div className="text-center p-6 bg-gray-200">
+    <footer className="mt-auto border-t border-amber-200/10 bg-slate-950/95 backdrop-blur">
+      <div className="text-center p-6 text-slate-300">
         <span>© 2022 Copyright : </span>
-        <a className="text-gray-600 font-semibold" href="/">
+        <a className="text-amber-200 font-semibold" href="/">
           Fasal-Mitra
         </a>
       </div>

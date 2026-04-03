@@ -69,7 +69,7 @@ class ApexBarChart extends React.Component {
                 }
             ],
             options: {
-                colors: ['#020969','#09316C','#10596F','#188273','#1FAA76','#26D279','#2DFA7C'],
+                colors: ['#0f172a','#1e3a8a','#0f766e','#14b8a6','#d97706','#f59e0b','#fbbf24'],
                 chart: {
                     type: 'bar',
                     toolbar: {
@@ -78,7 +78,7 @@ class ApexBarChart extends React.Component {
                     zoom: {
                         enabled: false,
                     },
-                    foreColor: '#000',
+                    foreColor: '#e2e8f0',
                     stacked: true,
                 },
                 plotOptions: {
@@ -88,7 +88,7 @@ class ApexBarChart extends React.Component {
                 },
                 stroke: {
                     width: 1,
-                    colors: ['#000']
+                    colors: ['#e2e8f0']
                 },
                 xaxis: {
                     categories: ["Apple", "Potato", "Grape", "Tomato", "Corn", "Strawberry", "Pepper_bell"],

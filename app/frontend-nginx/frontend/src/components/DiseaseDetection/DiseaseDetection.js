@@ -125,17 +125,17 @@ const DiseaseDetection = () => {
   };
   return (
     <>
-      <LoadingBar color="#22E089" ref={ref} height="3px" />
+      <LoadingBar color="#d9a441" ref={ref} height="3px" />
       {!successData && (
-        <div className="md:grid md:grid-cols-2 place-items-center bg-gray-100">
-          <div className="mt-5 md:mt-0 md:col-span-2">
+        <div className="md:grid md:grid-cols-2 place-items-center px-4 py-8">
+          <div className="mt-5 md:mt-0 md:col-span-2 w-full max-w-5xl">
             <form action="#" method="POST" onSubmit={submitForm}>
-              <div className="shadow-2xl my-6 sm:rounded-md sm:overflow-hidden">
-                <div className="px-4 py-5 bg-white space-y-6 sm:p-6">
+              <div className="shadow-2xl shadow-slate-950/40 my-6 sm:rounded-3xl sm:overflow-hidden border border-amber-200/10 bg-slate-950/80 backdrop-blur-md">
+                <div className="px-4 py-5 space-y-6 sm:p-6">
                   <div>
                     <label
                       htmlFor="about"
-                      className="block text-sm font-medium text-gray-700"
+                      className="block text-sm font-medium text-slate-200"
                     >
                       {t("description.diseaseDetection.0")}
                     </label>
@@ -143,7 +143,7 @@ const DiseaseDetection = () => {
                       {!isPreview && (
                         <img
                           src={default_crop}
-                          className="p-1 bg-white border rounded max-w-sm opacity-50"
+                          className="p-2 bg-slate-900 border border-slate-700 rounded-2xl max-w-sm opacity-60 shadow-lg"
                           alt="Default"
                           required
                         ></img>
@@ -151,30 +151,30 @@ const DiseaseDetection = () => {
                       {isPreview && (
                         <img
                           src={preview}
-                          className="p-1 bg-white border rounded max-w-sm"
+                          className="p-2 bg-slate-900 border border-amber-200/20 rounded-2xl max-w-sm shadow-lg"
                           alt="Preview"
                           required
                         ></img>
                       )}
                     </div>
                     {!isPreview && (
-                      <label className="block text-sm font-medium text-red-700">
+                      <label className="block text-sm font-medium text-amber-200">
                         {t("description.diseaseDetection.1")}
                       </label>
                     )}
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700">
+                    <label className="block text-sm font-medium text-slate-200">
                       {t("description.diseaseDetection.2")}
                     </label>
                     <div
                       ref={drop}
-                      className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md"
+                      className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-dashed rounded-2xl border-amber-200/20 bg-slate-900/60"
                     >
                       <div className="space-y-1 text-center">
                         <svg
-                          className="mx-auto h-12 w-12 text-gray-400"
+                          className="mx-auto h-12 w-12 text-amber-200/70"
                           stroke="currentColor"
                           fill="none"
                           viewBox="0 0 48 48"
@@ -187,10 +187,10 @@ const DiseaseDetection = () => {
                             strokeLinejoin="round"
                           />
                         </svg>
-                        <div className="flex text-sm text-gray-600">
+                        <div className="flex text-sm text-slate-300">
                           <label
                             htmlFor="file-upload"
-                            className="relative cursor-pointer bg-white rounded-md font-medium text-emerald-600 hover:text-emerald-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-emerald-500"
+                            className="relative cursor-pointer rounded-md font-medium text-amber-200 hover:text-amber-100 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-amber-300"
                           >
                             <span>{t("description.diseaseDetection.3")}</span>
                             <input
@@ -206,7 +206,7 @@ const DiseaseDetection = () => {
                             {t("description.diseaseDetection.4")}
                           </p>
                         </div>
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs text-slate-400">
                           PNG, JPG, GIF {t("description.diseaseDetection.5")}
                         </p>
                       </div>
@@ -215,7 +215,7 @@ const DiseaseDetection = () => {
                 </div>
                 <button
                   type="submit"
-                  className="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-md rounded-b-md text-white bg-emerald-500 hover:bg-emerald-600 font-extrabold focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 w-full"
+                  className="inline-flex justify-center py-3 px-4 border border-transparent shadow-sm text-md rounded-b-3xl text-slate-950 bg-gradient-to-r from-amber-300 to-orange-500 hover:brightness-110 font-extrabold focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-amber-300 w-full"
                 >
                   <span>
                     {t("description.diseaseDetection.6")} &nbsp;
@@ -224,26 +224,6 @@ const DiseaseDetection = () => {
                 </button>
               </div>
             </form>
-            {/*<div>
-          {Object.keys(lngs).map((lng) => (
-            <button key={lng} style={{ fontWeight: i18n.resolvedLanguage === lng ? 'bold' : 'normal' }} type="submit" onClick={() => i18n.changeLanguage(lng)}>
-              {lngs[lng].nativeName}
-            </button>
-          ))}
-        </div>
-          <p>
-            <Trans i18nKey="description.part1">
-              Edit <code>src/App.js</code> and save to reload.
-            </Trans>
-          </p>
-          <a
-            className="App-link"
-            href="https://reactjs.org"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {t('description.part2')}
-          </a>*/}
           </div>
         </div>
       )}
@@ -251,21 +231,21 @@ const DiseaseDetection = () => {
         <div className="flex flex-col w-11/12 mx-auto mb-6 p-6">
           <div className="overflow-x-auto sm:-mx-6 lg:-mx-8">
             <div className="py-2 inline-block min-w-full sm:px-6 lg:px-8">
-              <div className="overflow-hidden sm:rounded-lg">
+              <div className="overflow-hidden sm:rounded-3xl border border-amber-200/10 bg-slate-950/80 backdrop-blur-md shadow-2xl shadow-slate-950/40">
                 <button
                   type="submit"
-                  className="mb-4 inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-md font-medium rounded-md text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500"
+                  className="mb-4 inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-md font-medium rounded-full text-slate-950 bg-gradient-to-r from-amber-300 to-orange-500 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-amber-300"
                   onClick={goBackHandler}
                 >
                   {t("description.diseaseDetection.7")} &nbsp;{" "}
                   <IoReloadOutline size={20} />
                 </button>
-                <table className="min-w-full table-auto">
+                <table className="min-w-full table-auto text-slate-100">
                   <tbody>
-                    <tr className="bg-gray-100 border-b hover:bg-yellow-100">
+                    <tr className="bg-slate-900/80 border-b border-slate-700 hover:bg-slate-800/80">
                       <th
                         scope="col"
-                        className="text-sm bg-emerald-500 font-medium text-white px-6 py-4 text-left"
+                        className="text-sm bg-slate-800 font-medium text-amber-100 px-6 py-4 text-left"
                       >
                         Plant / Crop Name
                       </th>
@@ -273,10 +253,10 @@ const DiseaseDetection = () => {
                         {successData.detection.split("__")[0]}
                       </td>
                     </tr>
-                    <tr className="bg-gray-100 border-b hover:bg-yellow-100">
+                    <tr className="bg-slate-900/80 border-b border-slate-700 hover:bg-slate-800/80">
                       <th
                         scope="col"
-                        className="text-sm bg-emerald-500 font-medium text-white px-6 py-4 text-left"
+                        className="text-sm bg-slate-800 font-medium text-amber-100 px-6 py-4 text-left"
                       >
                         Scientific Name
                       </th>
@@ -284,19 +264,19 @@ const DiseaseDetection = () => {
                         {successData.plant.scientificName}
                       </td>
                     </tr>
-                    <tr className="bg-gray-100 border-b hover:bg-yellow-100">
+                    <tr className="bg-slate-900/80 border-b border-slate-700 hover:bg-slate-800/80">
                       <th
                         scope="col"
-                        className="text-sm bg-emerald-500 font-medium text-white px-6 py-4 text-left"
+                        className="text-sm bg-slate-800 font-medium text-amber-100 px-6 py-4 text-left"
                       >
                         Plant Description
                       </th>
                       <td className="px-4">{successData.plant.description}</td>
                     </tr>
-                    <tr className="bg-gray-100 border-b hover:bg-yellow-100">
+                    <tr className="bg-slate-900/80 border-b border-slate-700 hover:bg-slate-800/80">
                       <th
                         scope="col"
-                        className="text-sm bg-emerald-500 font-medium text-white px-6 py-4 text-left"
+                        className="text-sm bg-slate-800 font-medium text-amber-100 px-6 py-4 text-left"
                       >
                         Disease Name
                       </th>
@@ -307,37 +287,37 @@ const DiseaseDetection = () => {
                           .join(" ")}
                       </td>
                     </tr>
-                    <tr className="bg-gray-100 border-b hover:bg-yellow-100">
+                    <tr className="bg-slate-900/80 border-b border-slate-700 hover:bg-slate-800/80">
                       <th
                         scope="col"
-                        className="text-sm bg-emerald-500 font-medium text-white px-6 py-4 text-left"
+                        className="text-sm bg-slate-800 font-medium text-amber-100 px-6 py-4 text-left"
                       >
                         Symptoms
                       </th>
                       <td className="px-4">{successData.disease.symptoms}</td>
                     </tr>
-                    <tr className="bg-gray-100 border-b hover:bg-yellow-100">
+                    <tr className="bg-slate-900/80 border-b border-slate-700 hover:bg-slate-800/80">
                       <th
                         scope="col"
-                        className="text-sm bg-emerald-500 font-medium text-white px-6 py-4 text-left"
+                        className="text-sm bg-slate-800 font-medium text-amber-100 px-6 py-4 text-left"
                       >
                         Trigger
                       </th>
                       <td className="px-4">{successData.disease.trigger}</td>
                     </tr>
-                    <tr className="bg-gray-100 border-b hover:bg-yellow-100">
+                    <tr className="bg-slate-900/80 border-b border-slate-700 hover:bg-slate-800/80">
                       <th
                         scope="col"
-                        className="text-sm bg-emerald-500 font-medium text-white px-6 py-4 text-left"
+                        className="text-sm bg-slate-800 font-medium text-amber-100 px-6 py-4 text-left"
                       >
                         Control using organic method
                       </th>
                       <td className="px-4">{successData.disease.organic}</td>
                     </tr>
-                    <tr className="bg-gray-100 border-b hover:bg-yellow-100">
+                    <tr className="bg-slate-900/80 border-b border-slate-700 hover:bg-slate-800/80">
                       <th
                         scope="col"
-                        className="text-sm bg-emerald-500 font-medium text-white px-6 py-4 text-left"
+                        className="text-sm bg-slate-800 font-medium text-amber-100 px-6 py-4 text-left"
                       >
                         Control using chemical method
                       </th>

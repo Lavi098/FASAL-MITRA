@@ -97,84 +97,83 @@ function Dashboard() {
   }, []);
 
   return (
-    <div>
-      <h2 className="text-5xl font-semibold text-center my-5">Dashboard</h2>
-
-      <div className="rounded-xl m-2 shado shadow-slate-900w-xl p-4 flex items-stretch justify-evenly gap-2">
-        <div className="flex flex-col p-4 rounded-xl bg-gradient-to-r from-green-700 to-emerald-300 text-white shadow-xl shadow-slate-300">
-          <p className="text-center flex justify-center">
-            <span className="text-6xl font-bold font-mono my-auto">
-              <CountUp end={527} />
-            </span>
-          </p>
-          <p className="text-center">
-            <span className="text text-3xl font-mono"> Total Visitors</span>
-          </p>
-        </div>
-        <div className="flex flex-col p-4 rounded-xl bg-gradient-to-r from-sky-700 to-slate-600 text-white shadow-xl shadow-slate-300">
-          <p className="text-center flex justify-center">
-            <span className="text-6xl font-bold font-mono my-auto">
-              <CountUp end={261} />
-            </span>
-          </p>
-          <p className="text-center">
-            <span className="text text-3xl font-mono">Total Predictions</span>
-          </p>
-        </div>
-        <div className="flex flex-col p-4 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-white shadow-xl shadow-slate-300">
-          <p className="text-center flex justify-center">
-            <span className="text-5xl font-bold font-mono my-auto">
-              <GiCorn className="inline" /> Corn
-            </span>
-          </p>
-          <p className="text-center">
-            <span className="text text-3xl font-mono">
-              Plant With most <br /> Diseases Today
-            </span>
-          </p>
-        </div>
-        <div className="flex flex-col p-4 rounded-xl bg-gradient-to-r from-red-700 to-pink-400 text-white shadow-xl shadow-slate-300">
-          <p className="text-center flex justify-center">
-            <span className="text-6xl font-bold font-mono my-auto">
-              <CountUp end={17} />
-            </span>
-          </p>
-          <p className="text-center">
-            <span className="text text-3xl font-mono">
-              Predictions done <br /> Today
-            </span>
-          </p>
-        </div>
-
-        <div></div>
+    <div className="min-h-screen p-6 lg:p-8 text-slate-100">
+      {/* Header */}
+      <div className="mb-8">
+        <h1 className="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-orange-400 mb-2">
+          Dashboard
+        </h1>
+        <p className="text-slate-400">Real-time plant health monitoring and analytics</p>
       </div>
-      <div className="grid grid-rows-2 grid-flow-col">
-        <div className="row-span-2 col-span-12 rounded-xl m-2 shadow-xl grid grid-cols-12 grid-flow-row gap-8">
-          <div className=" rounded-xl shadow-xl shadow-slate-300 col-span-6">
-            <h1 className="text-center p-6">Plant Affected by Diseases</h1>
-            <ApexBarChart />
-          </div>
-          <div className=" rounded-xl shadow-xl shadow-slate-300 col-span-6">
-            <h1 className="text-center p-6">Disease Detection by Month</h1>
-            <ApexChart1 />
-          </div>
-          <div className=" rounded-xl shadow-xl shadow-slate-300 row-span-2 col-span-4">
-            <h1 className="text-center p-6">
-              Distribution of Prediction over plants
-            </h1>
-            <PieChart />
-          </div>
-          <div className=" rounded-xl shadow-xl shadow-slate-300 row-span-2 col-span-4">
-            <h1 className="text-center p-6">Disease Detection by Day</h1>
-            <ApexChart2 />
-          </div>
-          <div className=" rounded-xl shadow-xl shadow-slate-300 row-span-2 col-span-4 ">
-            <h1 className="text-center p-6">Disease per State</h1>
 
-            <div className=" rounded-xl shadow-xl shadow-slate-300 col-span-4">
-              <Map mapData={mapData} />
-            </div>
+      {/* Stats Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div className="rounded-2xl p-6 bg-gradient-to-br from-amber-500/10 to-amber-500/5 border border-amber-300/20 shadow-lg hover:border-amber-300/40 transition-all">
+          <div className="text-amber-300/70 text-sm font-medium mb-2">Total Visitors</div>
+          <div className="text-4xl font-bold text-amber-200 mb-1">
+            <CountUp end={527} />
           </div>
+          <div className="text-xs text-slate-400">+12% from last month</div>
+        </div>
+
+        <div className="rounded-2xl p-6 bg-gradient-to-br from-cyan-500/10 to-cyan-500/5 border border-cyan-300/20 shadow-lg hover:border-cyan-300/40 transition-all">
+          <div className="text-cyan-300/70 text-sm font-medium mb-2">Total Predictions</div>
+          <div className="text-4xl font-bold text-cyan-200 mb-1">
+            <CountUp end={261} />
+          </div>
+          <div className="text-xs text-slate-400">All-time records</div>
+        </div>
+
+        <div className="rounded-2xl p-6 bg-gradient-to-br from-orange-500/10 to-orange-500/5 border border-orange-300/20 shadow-lg hover:border-orange-300/40 transition-all">
+          <div className="text-orange-300/70 text-sm font-medium mb-2">Top at Risk</div>
+          <div className="text-4xl font-bold text-orange-200 mb-1 flex items-center gap-2">
+            <GiCorn /> Corn
+          </div>
+          <div className="text-xs text-slate-400">Most affected today</div>
+        </div>
+
+        <div className="rounded-2xl p-6 bg-gradient-to-br from-rose-500/10 to-rose-500/5 border border-rose-300/20 shadow-lg hover:border-rose-300/40 transition-all">
+          <div className="text-rose-300/70 text-sm font-medium mb-2">Today's Detections</div>
+          <div className="text-4xl font-bold text-rose-200 mb-1">
+            <CountUp end={17} />
+          </div>
+          <div className="text-xs text-slate-400">Active alerts</div>
+        </div>
+      </div>
+
+      {/* Charts Section */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        {/* Large Chart - Left */}
+        <div className="lg:col-span-2 rounded-2xl p-6 border border-amber-200/10 bg-slate-950/70 backdrop-blur-md shadow-xl">
+          <h2 className="text-xl font-bold text-amber-100 mb-4">Plant Impact Analysis</h2>
+          <ApexBarChart />
+        </div>
+
+        {/* Pie Chart - Right */}
+        <div className="rounded-2xl p-6 border border-amber-200/10 bg-slate-950/70 backdrop-blur-md shadow-xl">
+          <h2 className="text-xl font-bold text-amber-100 mb-4">Distribution</h2>
+          <PieChart />
+        </div>
+      </div>
+
+      {/* Second Row Charts */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <div className="rounded-2xl p-6 border border-amber-200/10 bg-slate-950/70 backdrop-blur-md shadow-xl">
+          <h2 className="text-xl font-bold text-amber-100 mb-4">Detection Trends</h2>
+          <ApexChart1 />
+        </div>
+
+        <div className="rounded-2xl p-6 border border-amber-200/10 bg-slate-950/70 backdrop-blur-md shadow-xl">
+          <h2 className="text-xl font-bold text-amber-100 mb-4">Daily Activity</h2>
+          <ApexChart2 />
+        </div>
+      </div>
+
+      {/* Map Section */}
+      <div className="rounded-2xl p-6 border border-amber-200/10 bg-slate-950/70 backdrop-blur-md shadow-xl">
+        <h2 className="text-xl font-bold text-amber-100 mb-4">Regional Distribution</h2>
+        <div className="rounded-xl overflow-hidden">
+          <Map mapData={mapData} />
         </div>
       </div>
     </div>

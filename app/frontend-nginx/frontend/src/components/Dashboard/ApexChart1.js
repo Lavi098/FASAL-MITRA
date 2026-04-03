@@ -16,7 +16,7 @@ class ApexChart2 extends React.Component {
                 data: arr
             }],
             options: {
-                colors: ["#1c9757", "#53df97"],
+                colors: ["#d9a441", "#14b8a6"],
                 toolbar: {
                     show: false
                 },
@@ -28,7 +28,7 @@ class ApexChart2 extends React.Component {
                     zoom: {
                         enabled: false,
                     },
-                    foreColor: '#000'
+                    foreColor: '#e2e8f0'
                 },
                 dataLabels: {
                     enabled: false

@@ -1,5 +1,4 @@
-import { useEffect, useState, Fragment } from "react";
-import { Disclosure, Menu, Transition } from "@headlessui/react";
+import { useState } from "react";
 import { MenuIcon, XIcon } from "@heroicons/react/outline";
 import { Link, NavLink } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
@@ -7,34 +6,31 @@ import { logout } from "../../store/features/userSlice";
 import { axiosInstance } from "../../axios.config";
 import { useNavigate } from "react-router-dom";
 import LanguageSelector from "../LangaugeSelector";
-import { useTranslation, Trans } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import leaf from "../../assets/images/sprout.png";
+import { MdArrowForward } from "react-icons/md";
 
-function classNames(...classes) {
-  return classes.filter(Boolean).join(" ");
-}
-
-export default function Navbar() {
+export default function Navbar({ sidebarOpen, setSidebarOpen }) {
   const user = useSelector((state) => state.user.user);
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  console.log(user);
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
 
   const navigation = [
-    { name: t("description.nav.0"), href: "/", current: true },
-    { name: t("description.nav.1"), href: "/dashboard", current: false },
+    { name: t("description.nav.0"), href: "/", icon: "🏠" },
+    { name: t("description.nav.1"), href: "/dashboard", icon: "📊" },
     {
       name: t("description.nav.2"),
       href: "/disease-detection",
-      current: false,
+      icon: "🔍",
     },
-    { name: t("description.nav.3"), href: "/teleconsulting", current: false },
+    { name: t("description.nav.3"), href: "/teleconsulting", icon: "📞" },
   ];
+
   const handleLogout = async () => {
     await axiosInstance
       .get("/auth/logout")
-      .then((response) => {
+      .then(() => {
         dispatch(logout());
       })
       .catch((error) => {
@@ -44,159 +40,108 @@ export default function Navbar() {
   };
 
   return (
-    <Disclosure
-      as="nav"
-      className="bg-white shadow-md"
-      style={{ zIndex: "10" }}
-    >
-      {({ open }) => (
-        <>
-          <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 ">
-            <div className="relative flex items-center justify-between h-16">
-              <div className="absolute inset-y-0 left-0 flex items-center sm:hidden">
-                {/* Mobile menu button*/}
+    <>
+      {/* Mobile Menu Button */}
+      <div className="fixed top-4 left-4 z-50 lg:hidden">
+        <button
+          onClick={() => setSidebarOpen(!sidebarOpen)}
+          className="p-2 rounded-lg bg-amber-500/20 text-amber-200 hover:bg-amber-500/30 backdrop-blur-sm border border-amber-200/20"
+        >
+          {sidebarOpen ? (
+            <XIcon className="w-6 h-6" />
+          ) : (
+            <MenuIcon className="w-6 h-6" />
+          )}
+        </button>
+      </div>
 
-                <Disclosure.Button className="inline-flex items-center justify-center p-2 rounded-md text-black hover:text-black hover:bg-emerald-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
-                  <span className="sr-only">Open main menu</span>
-                  {open ? (
-                    <XIcon className="block h-6 w-6" aria-hidden="true" />
-                  ) : (
-                    <MenuIcon className="block h-6 w-6" aria-hidden="true" />
-                  )}
-                </Disclosure.Button>
-              </div>
-              <div className="flex-1 flex items-center justify-center sm:items-stretch sm:justify-start">
-                <div className="flex-shrink-0 flex items-center">
-                  <span>
-                    <Link to="/">
-                      <img
-                        className="block h-10 w-auto"
-                        src={leaf}
-                        alt="test logo"
-                      />
-                    </Link>
-                  </span>
-                </div>
-                <div className="hidden sm:block sm:ml-6">
-                  <div className="flex space-x-4">
-                    {navigation.map((item, key) => {
-                      if (!user && key > 1) return <></>;
-                      return (
-                        <NavLink
-                          key={item.name}
-                          to={item.href}
-                          className={({ isActive }) =>
-                            `${
-                              isActive
-                                ? "text-emerald-400 border-b-2 border-emerald-400"
-                                : "text-black hover:text-gray-400"
-                            } px-3 py-2 font-medium text-md`
-                          }
-                        >
-                          {item.name}
-                        </NavLink>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-              <LanguageSelector />
-              <div className="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
-                {user ? (
-                  <>
-                    <Menu as="div" className="ml-3 relative">
-                      <div>
-                        <Menu.Button className="bg-gray-800 flex text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
-                          <span className="sr-only">Open user menu</span>
-                          <img
-                            className="h-8 w-8 rounded-full"
-                            src={
-                              user.avatar ||
-                              "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
-                            }
-                            alt=""
-                          />
-                        </Menu.Button>
-                      </div>
-                      <Transition
-                        as={Fragment}
-                        enter="transition ease-out duration-100"
-                        enterFrom="transform opacity-0 scale-95"
-                        enterTo="transform opacity-100 scale-100"
-                        leave="transition ease-in duration-75"
-                        leaveFrom="transform opacity-100 scale-100"
-                        leaveTo="transform opacity-0 scale-95"
-                      >
-                        <Menu.Items
-                          className="origin-top-right absolute right-0 mt-2 w-48 rounded-md shadow-lg py-1 bg-white ring-1 ring-black ring-opacity-5 focus:outline-none"
-                          style={{ zIndex: 2 }}
-                        >
-                          <Menu.Item>
-                            {({ active }) => (
-                              <a
-                                href="#"
-                                className={classNames(
-                                  active ? "bg-gray-100" : "",
-                                  "block px-4 py-2 text-sm text-gray-700"
-                                )}
-                              >
-                                {t("description.nav.4")}
-                              </a>
-                            )}
-                          </Menu.Item>
-                          <Menu.Item>
-                            <div
-                              className={
-                                "button block px-4 py-2 text-sm text-gray-700 cursor-pointer hover:bg-slate-100"
-                              }
-                              onClick={handleLogout}
-                            >
-                              {t("description.nav.5")}
-                            </div>
-                          </Menu.Item>
-                        </Menu.Items>
-                      </Transition>
-                    </Menu>
-                  </>
-                ) : (
-                  <Link
-                    to="/auth"
-                    className="border-emerald-500 border-2 text-emerald-500 px-3 py-2 rounded-xl text-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white focus:ring-white hover:bg-emerald-500 hover:text-white"
-                  >
-                    {t("description.nav.6")}
-                  </Link>
-                )}
+      {/* Sidebar */}
+      <aside
+        className={`fixed left-0 top-0 h-full w-64 lg:w-64 lg:relative lg:translate-x-0 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 border-r border-amber-200/10 transform transition-transform duration-300 z-40 flex flex-col ${
+          sidebarOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
+        {/* Header */}
+        <div className="p-6 flex items-center gap-3 border-b border-amber-200/10 flex-shrink-0">
+          <Link to="/" onClick={() => setSidebarOpen(false)}>
+            <img src={leaf} alt="Logo" className="h-10 w-10" />
+          </Link>
+          <span className="text-xl font-bold text-amber-200">FasalMitra</span>
+        </div>
 
-                {/* Profile dropdown */}
-              </div>
-            </div>
+        {/* Navigation - Scrollable */}
+        <nav className="flex-1 overflow-y-auto px-4 py-8">
+          <div className="space-y-3">
+            {navigation.map((item, key) => {
+              if (!user && key > 1) return null;
+              return (
+                <NavLink
+                  key={item.name}
+                  to={item.href}
+                  onClick={() => setSidebarOpen(false)}
+                  className={({ isActive }) =>
+                    `flex items-center gap-3 px-4 py-3 rounded-lg transition-all ${
+                      isActive
+                        ? "bg-amber-500/20 text-amber-200 border-l-2 border-amber-300"
+                        : "text-slate-300 hover:text-white hover:bg-slate-800/30"
+                    }`
+                  }
+                >
+                  <span className="text-xl">{item.icon}</span>
+                  <span className="font-medium">{item.name}</span>
+                </NavLink>
+              );
+            })}
           </div>
+        </nav>
 
-          <Disclosure.Panel className="sm:hidden">
-            <div className="px-2 pt-2 pb-3 space-y-1">
-              {navigation.map((item, key) => {
-                if (!user && key > 1) return <></>;
-                return (
-                  <Disclosure.Button
-                    key={item.name}
-                    as={NavLink}
-                    to={item.href}
-                    className={({ isActive }) =>
-                      `${
-                        isActive
-                          ? "text-emerald-400 border-b-2 border-emerald-400"
-                          : "text-black hover:text-gray-400"
-                      } block px-3 py-2 rounded-md text-base font-medium`
-                    }
-                  >
-                    {item.name}
-                  </Disclosure.Button>
-                );
-              })}
+        {/* Bottom Section - Fixed */}
+        <div className="flex-shrink-0 p-6 border-t border-amber-200/10 bg-gradient-to-t from-slate-950 via-slate-900/80 to-transparent">
+          <div className="mb-4">
+            <LanguageSelector />
+          </div>
+          
+          {user ? (
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 px-4 py-2 bg-slate-800/30 rounded-lg">
+                <img
+                  className="h-8 w-8 rounded-full"
+                  src={
+                    user.avatar ||
+                    "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+                  }
+                  alt="User"
+                />
+                <span className="text-sm text-slate-200 truncate">
+                  {user?.name || "User"}
+                </span>
+              </div>
+              <button
+                onClick={handleLogout}
+                className="w-full px-4 py-2 text-sm text-amber-200 hover:bg-amber-500/20 rounded-lg transition-colors"
+              >
+                {t("description.nav.5")}
+              </button>
             </div>
-          </Disclosure.Panel>
-        </>
+          ) : (
+            <Link
+              to="/auth"
+              className="flex items-center justify-center gap-2 w-full px-4 py-2 bg-amber-500 text-slate-950 rounded-lg font-medium hover:bg-amber-400 transition-colors"
+            >
+              {t("description.nav.6")}
+              <MdArrowForward />
+            </Link>
+          )}
+        </div>
+      </aside>
+
+      {/* Overlay for mobile */}
+      {sidebarOpen && (
+        <div
+          className="fixed inset-0 bg-black/40 z-30 lg:hidden"
+          onClick={() => setSidebarOpen(false)}
+        />
       )}
-    </Disclosure>
+    </>
   );
 }

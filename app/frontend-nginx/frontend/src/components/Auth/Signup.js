@@ -48,22 +48,22 @@ function Signup() {
 
   return (
     <form
-      className="grid grid-flow-row h-full"
+      className="grid grid-flow-row h-full gap-3"
       autoComplete="true"
       onSubmit={handleSubmit(submitHandler)}
     >
       <div className="row-span-1 grid grid-cols-6 gap-4 m-1">
         <label className="block col-span-3">
-          <span className="after:content-['*'] after:ml-0.5 after:text-red-500 block text-sm font-medium text-white">
+          <span className="after:content-['*'] after:ml-0.5 after:text-red-400 block text-sm font-medium text-slate-200">
             {t("description.auth.4")}
           </span>
           <input
             type="firstName"
             name="firstName"
-            className={`mt-1 px-3 py-2 bg-white border shadow-sm border-slate-300 placeholder-slate-400 focus:outline-none  block w-full rounded-md sm:text-sm focus:ring-1 ${
+            className={`mt-1 px-3 py-2 bg-slate-900/80 text-slate-100 border shadow-sm border-slate-700 placeholder-slate-400 focus:outline-none  block w-full rounded-xl sm:text-sm focus:ring-1 ${
               errors && errors.firstName
                 ? "border-red-400 focus:border-red-500 focus:ring-red-500"
-                : "focus:border-emerald-500 focus:ring-emerald-500"
+                : "focus:border-amber-300 focus:ring-amber-300"
             }`}
             placeholde="******"
             {...register("firstName")}
@@ -77,16 +77,16 @@ function Signup() {
           <></>
         )}
         <label className="block col-span-3">
-          <span className="after:content-['*'] after:ml-0.5 after:text-red-500 block text-sm font-medium text-white">
+          <span className="after:content-['*'] after:ml-0.5 after:text-red-400 block text-sm font-medium text-slate-200">
             {t("description.auth.5")}
           </span>
           <input
             type="lastName"
             name="lastName"
-            className={`mt-1 px-3 py-2 bg-white border shadow-sm border-slate-300 placeholder-slate-400 focus:outline-none  block w-full rounded-md sm:text-sm focus:ring-1 ${
+            className={`mt-1 px-3 py-2 bg-slate-900/80 text-slate-100 border shadow-sm border-slate-700 placeholder-slate-400 focus:outline-none  block w-full rounded-xl sm:text-sm focus:ring-1 ${
               errors && errors.lastName
                 ? "border-red-400 focus:border-red-500 focus:ring-red-500"
-                : "focus:border-emerald-500 focus:ring-emerald-500"
+                : "focus:border-amber-300 focus:ring-amber-300"
             }`}
             placeholde="******"
             {...register("lastName")}
@@ -102,16 +102,16 @@ function Signup() {
       </div>
       <div className="row-span-1 m-1">
         <label className="block">
-          <span className="after:content-['*'] after:ml-0.5 after:text-red-500 block text-sm font-medium text-white">
+          <span className="after:content-['*'] after:ml-0.5 after:text-red-400 block text-sm font-medium text-slate-200">
             {t("description.auth.0")}
           </span>
           <input
             type="username"
             name="username"
-            className={`mt-1 px-3 py-2 bg-white border shadow-sm border-slate-300 placeholder-slate-400 focus:outline-none  block w-full rounded-md sm:text-sm focus:ring-1 ${
+            className={`mt-1 px-3 py-2 bg-slate-900/80 text-slate-100 border shadow-sm border-slate-700 placeholder-slate-400 focus:outline-none  block w-full rounded-xl sm:text-sm focus:ring-1 ${
               errors && errors.username
                 ? "border-red-400 focus:border-red-500 focus:ring-red-500"
-                : "focus:border-emerald-500 focus:ring-emerald-500"
+                : "focus:border-amber-300 focus:ring-amber-300"
             }`}
             placeholde="******"
             {...register("username")}
@@ -127,16 +127,16 @@ function Signup() {
       </div>
       <div className="row-span-1 m-1">
         <label className="block">
-          <span className="after:content-['*'] after:ml-0.5 after:text-red-500 block text-sm font-medium text-white">
+          <span className="after:content-['*'] after:ml-0.5 after:text-red-400 block text-sm font-medium text-slate-200">
             {t("description.auth.1")}
           </span>
           <input
             type="password"
             name="password"
-            className={`mt-1 px-3 py-2 bg-white border shadow-sm border-slate-300 placeholder-slate-400 focus:outline-none  block w-full rounded-md sm:text-sm focus:ring-1 ${
+            className={`mt-1 px-3 py-2 bg-slate-900/80 text-slate-100 border shadow-sm border-slate-700 placeholder-slate-400 focus:outline-none  block w-full rounded-xl sm:text-sm focus:ring-1 ${
               errors && errors.password
                 ? "border-red-400 focus:border-red-500 focus:ring-red-500"
-                : "focus:border-emerald-500 focus:ring-emerald-500"
+                : "focus:border-amber-300 focus:ring-amber-300"
             }`}
             placeholde="******"
             {...register("password")}
@@ -152,16 +152,16 @@ function Signup() {
       </div>
       <div className="row-span-1 grid grid-cols-6 gap-4 m-1">
       <label className="block col-span-3">
-          <span className="after:content-['*'] after:ml-0.5 after:text-red-500 block text-sm font-medium text-white">
+          <span className="after:content-['*'] after:ml-0.5 after:text-red-400 block text-sm font-medium text-slate-200">
             {t("description.auth.6")}
           </span>
           <input
             type="phone"
             name="phone"
-            className={`mt-1 px-3 py-2 bg-white border shadow-sm border-slate-300 placeholder-slate-400 focus:outline-none  block w-full rounded-md sm:text-sm focus:ring-1 ${
+            className={`mt-1 px-3 py-2 bg-slate-900/80 text-slate-100 border shadow-sm border-slate-700 placeholder-slate-400 focus:outline-none  block w-full rounded-xl sm:text-sm focus:ring-1 ${
               errors && errors.phone
                 ? "border-red-400 focus:border-red-500 focus:ring-red-500"
-                : "focus:border-emerald-500 focus:ring-emerald-500"
+                : "focus:border-amber-300 focus:ring-amber-300"
             }`}
             placeholde="******"
             {...register("phone")}
@@ -176,17 +176,17 @@ function Signup() {
         )}
 
         <label className="block col-span-3">
-          <span className="after:content-['*'] after:ml-0.5 after:text-red-500 block text-sm font-medium text-white">
+          <span className="after:content-['*'] after:ml-0.5 after:text-red-400 block text-sm font-medium text-slate-200">
             Type
           </span>
           <select
             name="type"
             id="type"
             defaultValue="farmer"
-            className={`mt-1 px-3 py-2 bg-white border shadow-sm border-slate-300 placeholder-slate-400 focus:outline-none  block w-full rounded-md sm:text-sm focus:ring-1 ${
+            className={`mt-1 px-3 py-2 bg-slate-900/80 text-slate-100 border shadow-sm border-slate-700 placeholder-slate-400 focus:outline-none  block w-full rounded-xl sm:text-sm focus:ring-1 ${
               errors && errors.type
                 ? "border-red-400 focus:border-red-500 focus:ring-red-500"
-                : "focus:border-emerald-500 focus:ring-emerald-500"
+                : "focus:border-amber-300 focus:ring-amber-300"
             }`}
             placeholde="******"
             {...register("type")}
@@ -207,7 +207,7 @@ function Signup() {
         <input
           type="submit"
           value={t("description.auth.2")}
-          className="mx-auto h-11 w-44 bg-emerald-500 text-white rounded-xl hover:bg-emerald-600 cursor-pointer"
+          className="mx-auto h-11 w-44 bg-gradient-to-r from-amber-300 to-orange-500 text-slate-950 rounded-full font-semibold shadow-lg shadow-amber-300/20 hover:brightness-110 cursor-pointer transition"
         />
       </div>
     </form>

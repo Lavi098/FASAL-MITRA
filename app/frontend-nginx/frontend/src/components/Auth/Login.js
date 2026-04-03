@@ -39,22 +39,22 @@ function Login() {
 
   return (
     <form
-      className="grid grid-rows-6 grid-flow-col gap-4 h-full w-2/3 mx-auto"
+      className="grid grid-rows-6 grid-flow-col gap-4 h-full w-11/12 mx-auto"
       autoComplete="true"
       onSubmit={handleSubmit(submitHandler)}
     >
       <div className="row-span-2">
         <label className="block">
-          <span className="after:content-['*'] after:ml-0.5 after:text-red-500 block text-sm font-medium text-white">
+          <span className="after:content-['*'] after:ml-0.5 after:text-red-400 block text-sm font-medium text-slate-200">
             {t("description.auth.0")}
           </span>
           <input
             type="username"
             name="username"
-            className={`mt-1 px-3 py-2 bg-white border shadow-sm border-slate-300 placeholder-slate-400 focus:outline-none  block w-full rounded-md sm:text-sm focus:ring-1 ${
+            className={`mt-1 px-3 py-2 bg-slate-900/80 text-slate-100 border shadow-sm border-slate-700 placeholder-slate-400 focus:outline-none  block w-full rounded-xl sm:text-sm focus:ring-1 ${
               errors && errors.username
                 ? "border-red-400 focus:border-red-500 focus:ring-red-500"
-                : "focus:border-teal-500 focus:ring-teal-500"
+                : "focus:border-amber-300 focus:ring-amber-300"
             }`}
             placeholde="******"
             {...register("username")}
@@ -70,16 +70,16 @@ function Login() {
       </div>
       <div className="row-span-2">
         <label className="block">
-          <span className="after:content-['*'] after:ml-0.5 after:text-red-500 block text-sm font-medium text-white">
+          <span className="after:content-['*'] after:ml-0.5 after:text-red-400 block text-sm font-medium text-slate-200">
             {t("description.auth.1")}
           </span>
           <input
             type="password"
             name="password"
-            className={`mt-1 px-3 py-2 bg-white border shadow-sm border-slate-300 placeholder-slate-400 focus:outline-none  block w-full rounded-md sm:text-sm focus:ring-1 ${
+            className={`mt-1 px-3 py-2 bg-slate-900/80 text-slate-100 border shadow-sm border-slate-700 placeholder-slate-400 focus:outline-none  block w-full rounded-xl sm:text-sm focus:ring-1 ${
               errors && errors.password
                 ? "border-red-400 focus:border-red-500 focus:ring-red-500"
-                : "focus:border-teal-500 focus:ring-teal-500"
+                : "focus:border-amber-300 focus:ring-amber-300"
             }`}
             placeholde="******"
             {...register("password")}
@@ -97,7 +97,7 @@ function Login() {
         <input
           type="submit"
           value={t("description.auth.3")}
-          className="mx-auto h-11 w-44 bg-emerald-500 text-white rounded-xl hover:bg-emerald-600 cursor-pointer"
+          className="mx-auto h-11 w-44 bg-gradient-to-r from-amber-300 to-orange-500 text-slate-950 rounded-full font-semibold shadow-lg shadow-amber-300/20 hover:brightness-110 cursor-pointer transition"
         />
       </div>
     </form>

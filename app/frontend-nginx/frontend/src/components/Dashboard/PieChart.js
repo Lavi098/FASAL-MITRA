@@ -28,11 +28,11 @@ class PieChart extends React.Component {
                 },
                 chart: {
                     type: 'donut',
-                    foreColor: '#000'
+                    foreColor: '#e2e8f0'
                 },
                 stroke: {
                     width: 5,
-                    colors: ['#fff']
+                    colors: ['#0f172a']
                 },
                 innerRadius: "2%",
                 responsive: [{

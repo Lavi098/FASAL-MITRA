@@ -1,5 +1,5 @@
 import "./App.css";
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { axiosInstance } from "./axios.config";
 import { Route, Routes } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
@@ -21,6 +21,7 @@ function App() {
   const dispatch = useDispatch();
   const user = useSelector((state) => state.user.user);
   const ref = useRef(null);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
     ref.current.continuousStart();
@@ -36,24 +37,13 @@ function App() {
         ref.current.complete();
       });
   }, []);
-  // const { t, i18n } = useTranslation();
-  // const lngs = {
-  //   en: { nativeName: "English" },
-  //   hi: { nativeName: "Hindi" },
-  //   mr: { nativeName: "Marathi" },
-  // };
+
   return (
-    <div className="min-h-screen flex flex-col">
-      {/* <GoogleTranslate/> */}
-      <LoadingBar color="#22E089" ref={ref} height="3px" />
-      <Navbar />
-      {/*Object.keys(lngs).map((lng) => (
-        <button key={lng} style={{ fontWeight: i18n.resolvedLanguage === lng ? 'bold' : 'normal' }} type="submit" onClick={() => i18n.changeLanguage(lng)}>
-          {lngs[lng].nativeName}
-        </button>
-      ))*/}
-      <div className="flex flex-grow">
-        <div className="col p-0 m-0 w-full">
+    <div className="min-h-screen flex flex-col lg:flex-row">
+      <LoadingBar color="#d9a441" ref={ref} height="3px" />
+      <Navbar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
+      <div className="flex-1 flex flex-col w-full lg:w-auto">
+        <div className="flex-grow overflow-y-auto">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/dashboard" element={<Dashboard />} />
@@ -67,8 +57,8 @@ function App() {
             <Route path="/forum" element={<Forum />} />
           </Routes>
         </div>
+        <Footer />
       </div>
-      <Footer />
     </div>
   );
 }
